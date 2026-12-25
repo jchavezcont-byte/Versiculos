@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Versículos</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#111;color:#ececea;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{display:flex;flex-direction:column;justify-content:center;max-width:480px;margin:0 auto;padding:20px}
+#chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+#chips button{padding:8px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+.card{background:#1a1a1a;border-radius:14px;padding:28px 20px;min-height:260px;display:flex;flex-direction:column;justify-content:center;border:1px solid #2a2a2a}
+#badge{align-self:flex-start;font-size:12px;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+#texto{font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.55;margin:0 0 16px;color:#f5f5f3}
+#cita{font-size:14px;color:#9a9a96;margin:0;font-style:italic}
+#contador{text-align:center;font-size:12px;color:#6e6e6a;margin:12px 0 0}
+.btn{width:100%;border-radius:12px;font-size:16px;cursor:pointer;margin-top:10px}
+#otro{height:56px;background:#e8e4da;color:#171612;border:none;font-weight:600;margin-top:20px}
+#copiar{height:46px;background:transparent;color:#ececea;border:1px solid #3a3a38;font-size:14px}
+</style>
+</head>
+<body>
+<div id="chips"></div>
+<div class="card">
+<div id="badge"></div>
+<p id="texto"></p>
+<p id="cita"></p>
+</div>
+<p id="contador"></p>
+<button class="btn" id="otro">Otro versículo</button>
+<button class="btn" id="copiar">Copiar</button>
+<script>
+var verses=[
+{t:"Fortaleza",c:"Filipenses 4:13",x:"Todo lo puedo en Cristo que me fortalece."},
+{t:"Fortaleza",c:"Josué 1:9",x:"Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas."},
+{t:"Fortaleza",c:"Isaías 41:10",x:"No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia."},
+{t:"Fortaleza",c:"Salmos 18:32",x:"Dios es el que me ciñe de fuerza, y quien hace perfecto mi camino."},
+{t:"Fortaleza",c:"Efesios 6:10",x:"Por lo demás, hermanos míos, fortaleceos en el Señor, y en el poder de su fuerza."},
+{t:"Fortaleza",c:"2 Timoteo 1:7",x:"Porque no nos ha dado Dios espíritu de cobardía, sino de poder, de amor y de dominio propio."},
+{t:"Fortaleza",c:"Isaías 40:31",x:"Pero los que esperan a Jehová tendrán nuevas fuerzas; levantarán alas como las águilas; correrán, y no se cansarán; caminarán, y no se fatigarán."},
+{t:"Fortaleza",c:"Salmos 27:14",x:"Aguarda a Jehová; esfuérzate, y aliéntese tu corazón; sí, espera a Jehová."},
+{t:"Fortaleza",c:"Salmos 28:7",x:"Jehová es mi fortaleza y mi escudo; en él confió mi corazón, y fui ayudado; por lo que se gozó mi corazón, y con mi cántico le alabaré."},
+{t:"Fortaleza",c:"Salmos 46:1",x:"Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones."},
+{t:"Fortaleza",c:"Deuteronomio 31:6",x:"Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo de ellos, porque Jehová tu Dios es el que va contigo; no te dejará, ni te desamparará."},
+{t:"Fortaleza",c:"Nehemías 8:10",x:"El gozo de Jehová es vuestra fuerza."},
+{t:"Fortaleza",c:"Salmos 118:14",x:"Mi fortaleza y mi cántico es JAH, y él me ha sido por salvación."},
+{t:"Fortaleza",c:"Habacuc 3:19",x:"Jehová el Señor es mi fortaleza, el cual hace mis pies como de ciervas, y en mis alturas me hace andar."},
+{t:"Fortaleza",c:"Éxodo 15:2",x:"Jehová es mi fortaleza y mi cántico, y ha sido mi salvación."},
+{t:"Fortaleza",c:"2 Corintios 12:9",x:"Y me ha dicho: Bástate mi gracia; porque mi poder se perfecciona en la debilidad. Por tanto, de buena gana me gloriaré más bien en mis debilidades, para que repose sobre mí el poder de Cristo."},
+{t:"Fortaleza",c:"Salmos 138:3",x:"El día que clamé, me respondiste; me fortaleciste con vigor en mi alma."},
+{t:"Disciplina",c:"Proverbios 25:28",x:"Como ciudad derribada y sin muro es el hombre cuyo espíritu no tiene rienda."},
+{t:"Disciplina",c:"Proverbios 12:1",x:"El que ama la instrucción ama el conocimiento; mas el que aborrece la reprensión es ignorante."},
+{t:"Disciplina",c:"Proverbios 13:4",x:"El alma del perezoso desea, y nada alcanza; mas el alma de los diligentes será prosperada."},
+{t:"Disciplina",c:"Hebreos 12:11",x:"Es verdad que ninguna disciplina al presente parece ser causa de gozo, sino de tristeza; pero después da fruto apacible de justicia a los que en ella han sido ejercitados."},
+{t:"Disciplina",c:"1 Corintios 9:27",x:"Sino que golpeo mi cuerpo, y lo pongo en servidumbre, no sea que habiendo sido heraldo para otros, yo mismo venga a ser eliminado."},
+{t:"Disciplina",c:"Gálatas 6:9",x:"No nos cansemos, pues, de hacer bien, porque a su tiempo segaremos, si no desmayamos."},
+{t:"Disciplina",c:"Colosenses 3:23",x:"Y todo lo que hagáis, hacedlo de corazón, como para el Señor y no para los hombres."},
+{t:"Disciplina",c:"Proverbios 4:23",x:"Sobre toda cosa guardada, guarda tu corazón; porque de él mana la vida."},
+{t:"Disciplina",c:"Proverbios 16:32",x:"Mejor es el que tarda en airarse que el fuerte, y el que se enseñorea de su espíritu que el que toma una ciudad."},
+{t:"Disciplina",c:"Tito 2:12",x:"Enseñándonos que, renunciando a la impiedad y a los deseos mundanos, vivamos en este siglo sobria, justa y piadosamente."},
+{t:"Disciplina",c:"Proverbios 6:6",x:"Ve a la hormiga, oh perezoso, mira sus caminos, y sé sabio."},
+{t:"Disciplina",c:"Proverbios 10:4",x:"La mano negligente empobrece; mas la mano de los diligentes enriquece."},
+{t:"Disciplina",c:"Proverbios 21:5",x:"Los pensamientos del diligente ciertamente tienden a la abundancia; mas todo el que se apresura alocadamente, de cierto va a la pobreza."},
+{t:"Disciplina",c:"Proverbios 13:18",x:"Pobreza y vergüenza tendrá el que menosprecia el consejo; mas el que guarda la corrección recibirá honra."},
+{t:"Disciplina",c:"Proverbios 15:32",x:"El que tiene en poco la disciplina menosprecia su alma; mas el que escucha la corrección tiene entendimiento."},
+{t:"Disciplina",c:"Proverbios 22:29",x:"¿Has visto hombre solícito en su trabajo? Delante de los reyes estará; no estará delante de los de baja condición."},
+{t:"Disciplina",c:"Eclesiastés 9:10",x:"Todo lo que te viniere a la mano para hacer, hazlo según tus fuerzas."},
+{t:"Firmeza",c:"1 Corintios 16:13",x:"Velad, estad firmes en la fe; portaos varonilmente, y esforzaos."},
+{t:"Firmeza",c:"1 Corintios 15:58",x:"Así que, hermanos míos amados, estad firmes y constantes, creciendo en la obra del Señor siempre, sabiendo que vuestro trabajo en el Señor no es en vano."},
+{t:"Firmeza",c:"Santiago 1:12",x:"Bienaventurado el varón que soporta la tentación; porque cuando haya resistido la prueba, recibirá la corona de vida, que Dios ha prometido a los que le aman."},
+{t:"Firmeza",c:"Romanos 5:3-4",x:"Y no solo esto, sino que también nos gloriamos en las tribulaciones, sabiendo que la tribulación produce paciencia; y la paciencia, prueba; y la prueba, esperanza."},
+{t:"Firmeza",c:"Salmos 119:105",x:"Lámpara es a mis pies tu palabra, y lumbrera a mi camino."},
+{t:"Firmeza",c:"Salmos 112:7",x:"No tendrá temor de malas noticias; su corazón está firme, confiado en Jehová."},
+{t:"Firmeza",c:"Salmos 55:22",x:"Echa sobre Jehová tu carga, y él te sustentará; no dejará para siempre caído al justo."},
+{t:"Firmeza",c:"Mateo 24:13",x:"Mas el que persevere hasta el fin, éste será salvo."},
+{t:"Firmeza",c:"Hebreos 10:23",x:"Mantengamos firme, sin fluctuar, la profesión de nuestra esperanza, porque fiel es el que prometió."},
+{t:"Firmeza",c:"Hebreos 12:1",x:"Despojémonos de todo peso y del pecado que nos asedia, y corramos con paciencia la carrera que tenemos por delante."},
+{t:"Firmeza",c:"Filipenses 3:14",x:"Prosigo a la meta, al premio del supremo llamamiento de Dios en Cristo Jesús."},
+{t:"Firmeza",c:"2 Timoteo 4:7",x:"He peleado la buena batalla, he acabado la carrera, he guardado la fe."},
+{t:"Firmeza",c:"Efesios 6:13",x:"Por tanto, tomad toda la armadura de Dios, para que podáis resistir en el día malo, y habiendo acabado todo, estar firmes."},
+{t:"Firmeza",c:"Salmos 37:23",x:"Por Jehová son ordenados los pasos del hombre diligente, y él aprueba su camino."},
+{t:"Firmeza",c:"Proverbios 3:5-6",x:"Fíate de Jehová de todo tu corazón, y no te apoyes en tu propio entendimiento. Reconócelo en todos tus caminos, y él enderezará tus veredas."},
+{t:"Firmeza",c:"Salmos 16:8",x:"A Jehová he puesto siempre delante de mí; porque está a mi diestra no seré conmovido."}
+];
+var temas={"Todos":{bg:"#2a2a28",tx:"#d8d6cc"},"Fortaleza":{bg:"#2e2420",tx:"#e8b89a"},"Disciplina":{bg:"#1f2a26",tx:"#8fd4b5"},"Firmeza":{bg:"#20242e",tx:"#9ab4e8"}};
+var filtro="Todos",current=null;
+function pool(){return filtro==="Todos"?verses:verses.filter(function(v){return v.t===filtro;});}
+function render(){
+var p=pool(),i;
+if(p.length===1){i=0;}else{do{i=Math.floor(Math.random()*p.length);}while(p[i]===current);}
+current=p[i];
+var b=document.getElementById('badge'),c=temas[current.t];
+b.textContent=current.t;b.style.background=c.bg;b.style.color=c.tx;
+document.getElementById('texto').textContent="\u201C"+current.x+"\u201D";
+document.getElementById('cita').textContent=current.c+" (RV60)";
+document.getElementById('contador').textContent="versículo "+(verses.indexOf(current)+1)+" de "+verses.length;
+}
+function chips(){
+var box=document.getElementById('chips');box.innerHTML="";
+Object.keys(temas).forEach(function(k){
+var b=document.createElement('button'),on=filtro===k;
+b.textContent=k;
+b.style.cssText="border:1px solid "+(on?"transparent":"#3a3a38")+";background:"+(on?"#e8e4da":"transparent")+";color:"+(on?"#171612":"#c8c8c4");
+b.onclick=function(){filtro=k;current=null;chips();render();};
+box.appendChild(b);
+});
+}
+document.getElementById('otro').onclick=render;
+document.getElementById('copiar').onclick=function(){
+var t="\u201C"+current.x+"\u201D "+current.c+" (RV60)",l=document.getElementById('copiar');
+if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){l.textContent="Copiado";setTimeout(function(){l.textContent="Copiar";},1500);});}
+};
+chips();render();
+</script>
+</body>
+</html>
